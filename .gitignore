@@ -1,0 +1,7 @@
+.vscode
+.golangci.yml
+pacmanr-parcel-notify
+**/go.sum
+go.sum
+.env
+**/.env

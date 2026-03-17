@@ -1,0 +1,7 @@
+image:
+  repository: docker-reg-001/pacmanr-parcel-notify
+
+secrets: true
+
+redis:
+  container: "redis:alpine"

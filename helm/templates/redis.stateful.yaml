@@ -1,0 +1,22 @@
+{{- $fullName := include "component.fullname" . -}}
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: "{{ $fullName }}-redis"
+spec:
+  selector:
+    matchLabels:
+      app: "{{ $fullName }}-redis"
+  serviceName: "{{ $fullName }}-redis"
+  replicas: 1
+  template:
+    metadata:
+      labels:
+        app: "{{ $fullName }}-redis"
+    spec:
+      containers:
+      - name: redis
+        image: {{ .Values.redis.container }}
+        ports:
+        - containerPort: 6379
+          name: redis
